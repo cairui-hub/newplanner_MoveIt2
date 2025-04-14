@@ -1,0 +1,5 @@
+<library path="moveit_newplanner_planner_plugin">
+<class name="newplanner_interface/NEWPLANNERPlanner" type="newplanner_interface::NEWPLANNERPlannerManager" base_class_type="planning_interface::PlannerManager">
+<description> ... </description>
+</class>
+</library>
