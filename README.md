@@ -45,7 +45,7 @@ E-Mail: xilianglanling@gmail.com
 Das Projekt wurde abgeschlossen, aber Beiträge sind willkommen. Für mögliche Weiterentwicklungen oder Anschlussprojekte kann das Kapitel „Ausblick“ der Masterarbeit als Grundlage dienen.
 
 ## Autor:innen und Danksagung
-Cairui Gao – Masterarbeit an der RWTH Aachen
+Cairui Gao – Projektteil im Rahmen einer Masterarbeit an der RWTH Aachen
 
 Besonderer Dank gilt:
   - der offiziellen [MoveIt2-Webseite](https://moveit.picknik.ai/humble/doc/examples/creating_moveit_plugins/plugin_tutorial.html) und der CSDN-Community-Forum, die als zentrale Referenzquellen dienten.
@@ -55,4 +55,4 @@ Dieses Projekt steht unter der BSD-3-Clause-Lizenz. Sie erlaubt eine freie Nutzu
 
 ## Projektstatus
 🔒 Abgeschlossen – Dieses Projekt wurde im Rahmen einer Masterarbeit im Jahr 2025 durchgeführt und wird nicht mehr aktiv weiterentwickelt.  
-📘 Der Quellcode stehen weiterhin zu Referenz- und Forschungszwecken zur Verfügung.
+📘 Der Quellcode steht weiterhin zu Referenz- und Forschungszwecken zur Verfügung.
