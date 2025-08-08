@@ -1,58 +1,64 @@
-# Integration eines neuen Planers in MoveIt2
+# Integration of a New Planner into MoveIt2
+English | [中文](README.zh.md) | [Deutsch](README.de.md)
 
-## Stichworte
-MoveIt2, Planer, Integration
+## Keywords
+MoveIt2, Planner, Integration
 
-## Beschreibung
-Dieses Projekt demonstriert zwei Methoden zur Integration neuer Planer in MoveIt2:
+## Description
+This project demonstrates two methods for integrating new planners into MoveIt2:
 
-1. Integration eines vorhandenen Planners aus OMPL (Open Motion Planning Library):
-Es wird vorgestellt, wie ein Planer aus der geometric-Klasse von OMPL zu MoveIt2 hinzugefügt und konfiguriert werden kann. Diese Methode eignet sich für Planer, die bereits in OMPL implementiert, aber in MoveIt2 standardmäßig nicht aktiviert sind.
-2. Integration eines benutzerdefinierten Planners über ein Plugin:
-Als Beispiel dient der einfache lerp-Planer, dessen Quellcode ursprünglich auf der MoveIt2-Website vorgestellt wurde. Der Planer wurde in diesem Projekt für ROS2 (Humble) migriert und als MoveIt2-Planer-Plugin implementiert. Diese Methode eignet sich für benutzerdefinierte Algorithmen, die nicht Teil von OMPL sind.
+1. Folder `Integrating a OMPL Planner into MoveIt2`:  
+Shows how to add and configure a planner from OMPL’s geometric class in MoveIt2.  
+This method is suitable for planners already implemented in OMPL but not enabled in MoveIt2 by default.
+2. Folder `Custom Planner Plugin for MoveIt 2 with LERP Example and Template`:  
+Uses the simple lerp planner as an example, originally introduced on the MoveIt2 website.
+The planner was migrated to ROS2 (Humble) in this project and implemented as a MoveIt2 planner plugin.  
+This method is suitable for custom algorithms that are not part of OMPL.
 
-Beide Ansätze bieten eine solide Grundlage für die Erweiterung von MoveIt2 um neue Bewegungsplanungsmethoden, entweder durch Wiederverwendung vorhandener OMPL-Komponenten oder durch eigene Entwicklung.
+Both approaches provide a solid foundation for extending MoveIt2 with new motion planning methods — either by reusing existing OMPL components or by developing your own.
 
-## Nutzung
-### Voraussetzungen
+## Usage
+### Requirements
 - Ubuntu 22.04
 - ROS2 Humble
-### OMPL-Planer hinzufügen
-Eine detaillierte Anleitung befindet sich im Ordner `Integration eines benutzerdefinierten OMPL-Planers in MoveIt 2`
-### Eigener Planer als Plugin (Lerp-Beispiel)
-Für die Nutzung des lerp-Planers:
-1. Klone dieses Repository in dein ROS 2 Workspace:
-   ```bash
-   cd ~/ros2_ws/src
-   git clone https://igm-git.igm.rwth-aachen.de/mp_mm/newplanner_MoveIt2.git
-   ```
-2. Baue das Paket und Quelle den Workspace:
-   ```bash
-   cd ~/ros2_ws
-   colcon build --packages-select moveit_planners_lerp
-   source install/setup.bash
-   ```
-3. Kopiere die Datei `lerp_planning.yaml` in dein MoveIt-Konfigurationspaket.
+### Adding an OMPL Planner
+A detailed guide can be found in the folder
+`Integrating a OMPL Planner into MoveIt2`.
+### Custom Planner as a Plugin (lerp example)
+To use the lerp planner:
+1. Clone this repository into your ROS 2 workspace:
+```bash
+cd ~/ros2_ws/src
+git clone https://github.com/cairui-hub/newplanner_MoveIt2.git
+```
+2. Build the package and source the workspace:
+```bash
+cd ~/ros2_ws
+colcon build --packages-select moveit_planners_lerp
+source install/setup.bash
+```
+3. Copy the file `lerp_planning.yaml` into your MoveIt2 configuration package.
 
-Der `lerp`-Planer demonstriert exemplarisch, wie eigene Planer mit minimaler Funktionalität in MoveIt2 eingebunden werden können. Die gleiche Struktur kann für komplexere Planer verwendet werden.
+The `lerp` planner serves as a minimal example for integrating your own planner into MoveIt2. The same structure can be adapted for more complex planners.
 
-## Unterstützung
-Bei Fragen oder Problemen:
+## Support
+For questions or issues, please contact:
 
 E-Mail: xilianglanling@gmail.com
 
-## Beitragende
-Das Projekt wurde abgeschlossen, aber Beiträge sind willkommen. Für mögliche Weiterentwicklungen oder Anschlussprojekte kann das Kapitel „Ausblick“ der Masterarbeit als Grundlage dienen.
+## Contributors
+The project is completed, but contributions are welcome.
 
-## Autor:innen und Danksagung
-Cairui Gao – Projektteil im Rahmen einer Masterarbeit an der RWTH Aachen
+## Authors and Acknowledgments
+Cairui Gao – Project work conducted as part of a Master’s thesis at RWTH Aachen.
 
-Besonderer Dank gilt:
-  - der offiziellen [MoveIt2-Webseite](https://moveit.picknik.ai/humble/doc/examples/creating_moveit_plugins/plugin_tutorial.html) und der CSDN-Community-Forum, die als zentrale Referenzquellen dienten.
-  
-## Lizenz
-Dieses Projekt steht unter der BSD-3-Clause-Lizenz. Sie erlaubt eine freie Nutzung, Modifikation und Weiterverbreitung unter bestimmten Bedingungen.
+Special thanks to:
+- The official [MoveIt2 website](https://moveit.picknik.ai/humble/doc/examples/creating_moveit_plugins/plugin_tutorial.html) and the CSDN community forum, which served as key reference sources.
 
-## Projektstatus
-🔒 Abgeschlossen – Dieses Projekt wurde im Rahmen einer Masterarbeit im Jahr 2025 durchgeführt und wird nicht mehr aktiv weiterentwickelt.  
-📘 Der Quellcode steht weiterhin zu Referenz- und Forschungszwecken zur Verfügung.
+## License
+This project is licensed under the BSD-3-Clause License, allowing free use, modification, and redistribution under certain conditions.
+
+## Project Status
+🔒 Completed – Conducted in 2025 as part of a Master’s thesis, no longer actively maintained.
+
+📘 Source code remains available for reference and research purposes.

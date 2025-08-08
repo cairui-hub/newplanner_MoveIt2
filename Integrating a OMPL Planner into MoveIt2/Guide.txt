@@ -1,0 +1,40 @@
+Guide to Integrating a Custom OMPL Planner into MoveIt 2
+
+Note: If MoveIt 2 is installed via the binary installation in the terminal, the algorithms are precompiled and cannot be modified. Therefore, any previously installed MoveIt 2 version must be uninstalled.
+In addition, OMPL—regardless of whether MoveIt 2 is installed as a binary package or from source—is automatically installed in its binary version. This binary version of OMPL does not allow the integration of a new planner and must therefore also be uninstalled and installed from source.
+It is recommended to install MoveIt 2 first, followed by OMPL, so that both can be compiled together.
+
+1. Uninstall MoveIt 2 (binary) and Install from source
+1.1 To uninstall MoveIt 2, run: sudo apt remove ros-humble-moveit*
+1.2 Install MoveIt 2 from source according to the instructions on the official MoveIt 2 website (https://moveit.ai/install-moveit2/source/).
+Update the package sources → Create the MoveIt 2 workspace (mkdir -p ~/ws_moveit2/src) → Download the source code
+
+2. Uninstall OMPL (binary) and Install from source
+2.1 To uninstall OMPL, run: sudo apt remove ros-humble-ompl
+2.2 Install OMPL from source according to the instructions on the OMPL website (https://ompl.kavrakilab.org/installation.html)
+Create the OMPL workspace (mkdir ~/ws_ompl) → Download the installation script → Install from source
+2.3 Copy the OMPL source directory into the MoveIt 2 workspace.
+
+3. Add the New Planner
+3.1 In the directory "~/ws_moveit2/src/ompl-1.6.0/src/ompl/geometric/planners" create a new folder named "newplanner".
+3.2 Place the file "newplanner.h" in the new folder.
+3.3 Inside the new newplanner folder, create a "src" folder and place the file "newplanner.cpp" there.
+3.4 Go to the directory "~/ws_moveit2/src/moveit2/moveit_planners/ompl/ompl_interface/src" and edit the file "planning_context_manager.cpp" (make two changes):
+a. Add "#include <ompl/geometric/planners/newplanner/newplanner.h>".
+b. Register the new planner using "registerPlannerAllocatorHelper<og::newplanner>("geometric::newplanner")".
+
+4. Configure the New Planner in MoveIt 2
+4.1 Edit the file "ompl_planning.yaml" in the configuration directory of your MoveIt 2 package (~/ws_xxx/src/xxx_moveit_config/config):
+a. Add parameters for newplanner, e.g.:
+newplanner:
+  type: geometric::newplanner
+  range: xx
+  goal_bias: xx
+  # other parameters...
+b. Add newplanner to the "planner_configs" list:
+  - newplanner
+
+5. Compile
+If you encounter common errors such as "c++: fatal error: Killed signal terminated program cc1plus compilation terminated.":
+a. Try compiling again.
+b. Reduce the parallelism of the compilation using "--parallel-workers 1".

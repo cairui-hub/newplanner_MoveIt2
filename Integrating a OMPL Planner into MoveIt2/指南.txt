@@ -1,0 +1,40 @@
+自定义OMPL规划器集成到MoveIt 2的指南
+
+注意： 如果通过二进制方式安装MoveIt 2，算法是预编译的，无法修改。因此必须先卸载之前的 MoveIt 2 版本。
+此外，无论MoveIt 2是通过二进制包还是源码安装，OMPL都会自动以二进制版本安装。该二进制版本的OMPL无法集成新的规划器，因此也必须卸载并通过源码安装。
+建议先安装MoveIt 2，再安装OMPL，以便两者可以一起编译。
+
+1. 卸载二进制版MoveIt 2并从源码安装
+1.1 卸载MoveIt 2：sudo apt remove ros-humble-moveit*
+1.2 按照MoveIt 2 官方网站（https://moveit.ai/install-moveit2/source/）的说明从源码安装
+更新软件源 → 创建MoveIt 2工作空间（mkdir -p ~/ws_moveit2/src）→ 下载源码
+
+2. 卸载二进制版OMPL并从源码安装
+2.1 卸载OMPL：sudo apt remove ros-humble-ompl
+2.2 按照OMPL 官方网站（https://ompl.kavrakilab.org/installation.html）的说明从源码安装：
+创建OMPL工作空间（mkdir ~/ws_ompl）→ 下载安装脚本 → 安装源码
+2.3 将OMPL源码目录文件夹复制到MoveIt 2工作空间中。
+
+3. 添加新规划器
+3.1 在目录“~/ws_moveit2/src/ompl-1.6.0/src/ompl/geometric/planners”中新建文件夹“newplanner”。
+3.2 将“newplanner.h”文件放入该文件夹。
+3.3 在“newplanner”文件夹内新建“src”文件夹，并将“newplanner.cpp”放入其中。
+3.4 进入目录“~/ws_moveit2/src/moveit2/moveit_planners/ompl/ompl_interface/src”编辑文件 “planning_context_manager.cpp”（两处修改）：
+a. 添加“#include <ompl/geometric/planners/newplanner/newplanner.h>”；
+b. 注册新规划器：registerPlannerAllocatorHelper<og::newplanner>("geometric::newplanner")。
+
+4. 在MoveIt 2中配置新规划器
+4.1 修改你的MoveIt 2配置包（~/ws_xxx/src/xxx_moveit_config/config）中的“ompl_planning.yaml”文件：
+a. 添加新规划器的参数，例如：
+newplanner:
+  type: geometric::newplanner
+  range: xx
+  goal_bias: xx
+  # 更多参数...
+b. 将新规划器添加到“planner_configs”列表：
+  - newplanner
+
+5. 编译
+如果遇到该常见错误“c++: fatal error: Killed signal terminated program cc1plus compilation terminated.”：
+a. 尝试重新编译。
+b. 降低编译并行度：--parallel-workers 1
